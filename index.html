@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Attendance Pass Generator</title>
+</head>
+<body>
+  <h1>QR Attendance Pass Generator</h1>
+  <div>
+    <label>Student Name: <input id="student" /></label><br>
+    <label>Subject: <input id="subject" /></label><br>
+    <label>Date: <input type="date" id="date" /></label><br>
+    <label>Status:
+      <select id="status">
+        <option>Present</option>
+        <option>Absent</option>
+        <option>Late</option>
+      </select>
+    </label><br>
+    <label>Remarks: <input id="remarks" /></label><br>
+    <button onclick="generateQR()">Generate</button>
+  </div>
+  <div id="qrcode" style="margin-top:20px;"></div>
+
+  <script src="./qrcode.min.js"></script>
+  <script>
+    function generateQR() {
+      const student = document.getElementById('student').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const date = document.getElementById('date').value.trim();
+      const status = document.getElementById('status').value.trim();
+      const remarks = document.getElementById('remarks').value.trim();
+
+      const baseUrl = "https://docs.google.com/forms/d/e/1FAIpQLScZH_KJuUtYtK_y639bX1_Q60HyvGaTIN49nsmZbe3yMvY_Ag/viewform?usp=pp_url";
+      const params = new URLSearchParams({
+        "entry.1944496878": student,
+        "entry.917863990": subject,
+        "entry.1646026775": date,
+        "entry.661840932": status,
+        "entry.1098354233": remarks
+      });
+      const finalUrl = baseUrl + "&" + params.toString();
+
+      document.getElementById("qrcode").innerHTML = "";
+      new QRCode(document.getElementById("qrcode"), {
+        text: finalUrl,
+        width: 256,
+        height: 256
+      });
+    }
+  </script>
+</body>
+</html>
